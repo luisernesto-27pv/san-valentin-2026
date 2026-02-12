@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi San Valentín 💘</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffd6e0,#e7c6ff,#caffbf);
+    overflow:hidden;
+}
+
+.container{
+    background:rgba(255,255,255,0.9);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:420px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    position:relative;
+}
+
+h1{
+    color:#ff4d8d;
+    font-size:22px;
+}
+
+p{
+    color:#555;
+    font-size:16px;
+    margin-bottom:25px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+button{
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+#yesBtn{
+    background:#ff8fab;
+    color:white;
+}
+
+#noBtn{
+    background:#bdb2ff;
+    color:white;
+}
+
+.hidden{
+    display:none;
+}
+
+.success h2{
+    color:#ff4d8d;
+}
+
+.whatsapp{
+    margin-top:20px;
+    display:inline-block;
+    background:#25D366;
+    color:white;
+    padding:12px 20px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* corazones flotando */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>¿Quieres, aceptas ser mi San Valentín? 💖</h1>
+    <p>
+        Te quiero mucho y quiero compartir contigo este día hermoso.
+        Me haría muy feliz poder celebrarlo contigo y, sobre todo,
+        celebrarte a ti.
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="aceptar()">Sí 💘</button>
+        <button id="noBtn" onclick="crecer()">No 🙈</button>
+    </div>
+</div>
+
+<div class="container hidden success" id="success">
+    <h2>💞 Eres la niña más hermosa 💞</h2>
+    <p>Gracias por aceptar, me haces inmensamente feliz.</p>
+
+    <a class="whatsapp"
+       href="https://wa.me/50763380634?text=Sí%20acepto%20ser%20tu%20San%20Valentín%20💖"
+       target="_blank">
+       Confirmar por WhatsApp 💬
+    </a>
+</div>
+
+<script>
+let tamaño = 1;
+
+function crecer(){
+    tamaño += 0.2;
+    document.getElementById("yesBtn").style.transform = "scale(" + tamaño + ")";
+}
+
+function aceptar(){
+    document.getElementById("main").classList.add("hidden");
+    document.getElementById("success").classList.remove("hidden");
+}
+
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(crearCorazon,500);
+</script>
+
+</body>
+</html>
